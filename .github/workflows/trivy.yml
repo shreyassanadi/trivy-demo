@@ -1,3 +1,6 @@
 name: trivy security scan
 on: [push, pull-requst]
 
+jobs:
+checkout:
+runs-on: windows latest
