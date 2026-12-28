@@ -1,9 +1,9 @@
 name: trivy security scan
 on: [ push, pull-request]
- jobs:
+jobs:
  checkout:
      runs-on: ubuntu-latest
-     steps:
+ steps:
     - uses: action/checkout@v4
 
  scan:
@@ -11,19 +11,19 @@ on: [ push, pull-request]
    runs-on: ubuntu-latest
    steps:
     - uses: action/checkout@v4
-      - name: trivy security scan
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
+    - name: trivy security scan
+      uses: aquasecurity/trivy-action@v0.36.0
+      with:
          scan-type: fs
          scan-ref: .
          format: json
          output: trivy-report.json
          exit-code: '0'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: trivy-report
-          path: trivy-report.json
-  report:
+- uses: actions/upload-artifact@v4
+ with:
+ name: trivy-report
+ path: trivy-report.json
+ report:
     needs: scan
     runs-on: ubuntu-latest
     steps:
